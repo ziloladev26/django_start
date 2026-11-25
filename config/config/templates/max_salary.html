@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+{%load static%}
+<head>
+    <meta charset="UTF-8">
+    <title>MAX Oylik</title>
+    <link rel="stylesheet"href="{% static 'css/index_style.css' %}">
+</head>
+<body>
+     <h1>MAX OYLIK OLADIGONLAR</h1>
+
+     <table border="1" cellpadding="8">
+         <tr>
+         <th>#</th>
+         <th>Name</th>
+         <th>Salary</th>
+         <th>Job</th>
+         </tr>
+         </thead>
+
+     <tbody>
+         <--Sikl boshlanishi-->
+         {% for max_salary %}
+
+         <tr>
+
+             <td>{{forlooop.counter}}</td>
+              <td><a href="{%url 'deps-list' employee_id=max.employee_id%}">{{max.frist_name}}</a></td>
+               <td>{{max.salary}}</td>
+              <td>{{max.job.job_title}}</td>
+         </tr>
+         {% endfor %}
+
+         <--Sikl tugashi -->
+     </tbody>
+     </table>
+     <br>
+     <a href="{% url 'index' %}">Ortga</a>
+
+</body>
+</html>

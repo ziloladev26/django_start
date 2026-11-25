@@ -1,0 +1,99 @@
+
+
+
+[
+  {
+    "question":"Python dasturlash tilining asoschisi kim?",
+    "answers": [
+      {"text":"Cuido van Rossum","isTrue":true},
+      {"text":"Elon Musk","isTrue":false},
+      {"text":"Bill Gates","isTrue":false},
+      {"text":"Mark Zuckerberg","isTrue":false
+      }
+    ]
+  },
+  {
+    "question":"2+2=?",
+    "answers": [
+      {"text":"3","isTrue":false},
+      {"text":"4","isTrue":true},
+      {"text":"5","isTrue":false},
+      {"text":"6","isTrue":false
+      }
+    ]
+  },
+  {
+    "question":"Python fayl kengaytmasi qanday?",
+    "answers": [
+      {"text":".pt","isTrue": false},
+      {"text":".py","isTrue":true},
+      {"text":".js","isTrue":false},
+      {"text":".html","isTrue":false
+      }
+    ]
+  },
+  {
+    "question":"print()funksiyasi nima qiladi?",
+    "answers": [
+      {"text":"Kiritildi","isTrue":false},
+      {"key":"O`chiradi","isTrue":false},
+      {"text":"Ekranga chiqaradi","isTrue":true},
+      {"text": "Saqlaydi","isTrue":false}
+    ]
+  },
+  {
+    "question":"input()funksiyasi nima qiladi?",
+    "answers": [
+      {"text":"Natija natija chiqaradi","isTrue":false},
+      {"text":"Fayl ochadi","isTrue":false},
+      {"text":"Ma`lumot qabul qiladi","isTrue":true},
+      {"text":"Hisoblaydi","isTrue":false}
+    ]
+  },
+  {
+    "question":"Qaysi biri ro`yxat(list)?",
+    "answers": [
+      {"text":"(1,2,3)","isTrue":false},
+      {"text":"(1.2.3)","isTrue":false},
+      {"text":"[1,2,3]","isTrue":true},
+      {"text":"\"123\"","isTrue":false}
+    ]
+  },
+  {
+    "question":"Qaysi operator ko`paytirish uchun ishlatiladi?",
+    "answers": [
+      {"text":"+","isTrue":false},
+      {"text":"-","isTrue":false},
+      {"text":"*","isTrue":true},
+      {"text":"/","isTrue":false}
+    ]
+  },
+  {
+    "question":"Qaysi biri mantiqy qiymat?",
+    "answers": [
+      {"text":"True","isTrue":true},
+      {"text":"123","isTrue":false},
+      {"text":"Salom","isTrue":false},
+      {"text":"3,14","isTrue":false}
+    ]
+  },
+  {
+    "question":"len() funksiyasi nima qiladi?",
+    "answers": [
+      {"text":"Qo`shadi","isTrue":false},
+      {"text":"Uzunlikni topadi","isTrue":true},
+      {"text":"O`chiradi","isTrue":false},
+      {"text":"Ko`paytiradi","isTrue":false}
+    ]
+  },
+  {
+    "question":"for sikli nima uchun ishlatiladi?",
+    "answers": [
+      {"text":"Shartni tekshirish","isTrue":false},
+      {"text":"Takrorlaydi","isTrue":true},
+      {"text":"Fayl ochish","isTrue":false},
+      {"text":"O`chirish","isTrue":false}
+    ]
+  }
+]
+
