@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+{% include "sidebar.html" %}
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mening Blogim{% endblock %}</title>
+</head>
+<body>
+<header>
+    <h1><a href="{% url 'post_list' %}">Mening Blogim</a></h1>
+    <hr>
+</header>
+<header>
+    <h1><a href="{% url 'post_list' %}">Mening Blogim</a></h1>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Salom, <strong>{{ user.username }}</strong>!</span>
+            <form method="post" action="{% url 'logout' %}" style="display: inline; margin-left: 10px;">
+                {% csrf_token %}
+                <button type="submit">Chiqish</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Kirish</a>
+        {% endif %}
+    </nav>
+    <hr>
+    <a href="{% url 'login' %}">Kirish</a> |
+    <a href="{% url 'signup' %}">Ro'yxatdan o'tish</a>
+{% endif %}
+</header>
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+</body>
+</html>
+
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+
+{% block title %}{{ post.sarlavha }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ post.sarlavha }}</h1>
+    <p><small>Chop etilgan: {{ post.yaratilgan_sana }}</small></p>
+    <div>{{ post.matn|linebreaks }}</div>
+</article>
+<br>
+<a href="{% url 'post_list' %}">← Orqaga qaytish</a>
+{% endblock %}
+</body>
+</html>
+<hr>
+
+<h3>Izohlar ({{ comments.count }})</h3>
+
+{% for comment in comments %}
+<div style="margin-bottom: 12px; padding: 8px; border: 1px solid #ddd;">
+    <strong>{{ comment.ism }}</strong> — <small>{{ comment.yaratilgan_sana }}</small>
+    <p>{{ comment.matn|linebreaks }}</p>
+</div>
+{% empty %}
+<p>Hozircha izohlar yo'q. Birinchi bo'lib izoh qoldiring!</p>
+{% endfor %}
+
+<hr>
+
+<h3>Yangi izoh qoldirish</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit">Izoh yuborish</button>
+</form>

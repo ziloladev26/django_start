@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block content %}
+{% if sent %}
+<h2>Email muvaffaqiyatli yuborildi!</h2>
+<p>"{{ post.sarlavha }}" maqolasi ko'rsatilgan emailga yuborildi.</p>
+<p><a href="{{ post.get_absolute_url }}">Maqolaga qaytish</a></p>
+{% else %}
+<h2>"{{ post.sarlavha }}" maqolasini email orqali ulashish</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Email yuborish</button>
+</form>
+{% endif %}
+{% endblock %}
+</body>
+</html>

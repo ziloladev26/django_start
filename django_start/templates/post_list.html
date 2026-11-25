@@ -1,0 +1,42 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog maqolalar</title>
+</head>
+<body>
+<h1>Blog maqolalar</h1>
+
+{% for post in postlar %}
+<article>
+    <h2>{{post.sarlavha }}</h2>
+    <p><small>{{post.yaratilgan_sana}}</small></p>
+    <p>{{post.matn }}</p>
+</article>
+<hr>
+{% empty %}
+<p>Zamonaviy telefonlar: tarix, imkoniyatlar va kundalik hayotdagi o‘rni
+    Mobil telefon oddiy aloqa vositasidan shaxsiy kompyuter, kamera, hamyon va ish quroliga aylandi.
+    Ilk mobil qurilmalar XX asr oxirida paydo bo‘lgan bo‘lsa, bugungi smartfonlar sun’iy intellekt,
+    tezkor internet va yuqori aniqlikdagi kameralar bilan jihozlan</p>
+{% endfor %}
+
+{% extends 'base.html' %}
+
+{% block title %}Barcha maqolalar{% endblock %}
+
+{% block content %}
+{% for post in postlar %}
+<article>
+    <h2>
+        <a href="{{ post.get_absolute_url }}">{{ post.sarlavha }}</a>
+    </h2>
+    <p><small>{{ post.yaratilgan_sana }}</small></p>
+    <p>{{ post.matn|truncatewords:20 }}</p>
+</article>
+<hr>
+{% empty %}
+<p>Hozircha chop etilgan maqolalar yo'q.</p>
+{% endfor %}
+{% endblock %}
+
+</body>

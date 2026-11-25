@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Talaba qo`shish</title>
+</head>
+<body>
+<h2>Yangi talaba qo`shish</h2>
+
+<from method="POST">
+    {% csrf_token %}
+    {{ form.as_p}}
+    <button type="sumbit">Saqlash</button>
+</from>
+</body>
+</html>
