@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+ <div class="page-container">
+    <!-- HEADER DESKTOP-->
+    {%include 'userbar.html'%}
+    <!-- HEADER DESKTOP-->
+
+    <!-- MAIN CONTENT-->
+   <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row">
+                     <div class="col-md-12">
+                        <div class="overview-wrap mb-4">
+                             <h2 class="title-1">Subjects</h2>
+                               <a href="{% url 'subject_create' %}" class="au-btn au-btn-icon au-btn--blue">
+                               <i class="zmdi zmdi-plus"></i>add subject</a>
+                             </div>
+                         </div>
+                    </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <!-- DATA TABLE-->
+                        <div class="table-responsive m-b-40">
+                            <table class="table table-borderless table-striped table-earning">
+                                <thead>
+                                  <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Kafedra</th>
+                                    <th>Actions</th>
+                                 </tr>
+                               </thead>
+                                  <tbody>
+                                       {% for item in subject_list %}
+                                         <tr>
+                                          <td>{{ item.id }}</td>
+                                            <td>{{ item.name }}</td>
+                                                <td>{{ item.kafedra|default:"_" }}</td>
+                                                  <td>
+                                                    <a class="item" data-toggle="tooltip" href="{% url 'subject_edit' pk=item.id %}" data-placement="top" title=""data-original-title="Edit">
+                                                        <i class="zmdi zmdi-edit text-warng"></i>
+                                                    </a>
+                                                   <a class="item" data-toggle="tooltip" href="{% url 'subject_delete' pk=item.id %}" data-placement="top" title="" data-original-title="Delete">
+                                                       <i class="zmdi zmdi-delete text-danger"></i>
+                                                   </a>
+                                                 </td>
+                                               </tr>
+                                       {% empty %}
+                                            <tr>
+                                          <td colspan="4" class="text-center">Ma'lumot topilmadi.</td>
+                                        </tr>
+                                      {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                         <!-- END DATA TABLE-->
+                     </div>
+                </div>
+            </div>
+        </div>
+   </div>
+    <!-- END MAIN CONTENT-->
+    <!-- END PAGE CONTAINER-->
+ </div>
+{% endblock %}

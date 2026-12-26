@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+{% load static %}
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="au theme template">
+    <meta name="author" content="Hau Nguyen">
+    <title>Dashboard</title>
+
+    <!-- ✅ CDN: Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- ✅ CDN: Material Design Iconic Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <!-- ✅ CDN: Bootstrap 4.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+
+    <!-- Sizning o'z faylingiz (faqat 1 marta!) -->
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+     <link rel="icon" href="data:,">
+    <style>
+  .header-desktop .account-trigger {
+     display: flex;
+      align-items: center;
+      gap: 10px;
+    background: none;
+      border: 0;
+    padding: 0;
+       cursor: pointer;
+  }
+    .header-desktop .account-item.show-dropdown .account-dropdown.js-dropdown {
+      display: block !important;
+  }
+    </style>
+ </head>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script>
+ document.addEventListener("DOMContentLoaded", function () {
+   if (typeof Chart === "undefined") return;
+
+  const labels = ["Faculty", "Kafedra", "Subject", "Teacher", "Group", "Student"];
+  const values = [
+    {{ faculty_count|default:20 }},
+    {{ kafedra_count|default:10 }},
+    {{ subject_count|default:15 }},
+    {{ teacher_count|default:10 }},
+    {{ group_count|default:10 }},
+    {{ student_count|default:10 }}
+  ];
+
+  const barCanvas = document.getElementById("singelBarChart1");
+  if (barCanvas && !Chart.getChart(barCanvas)) {
+    new Chart(barCanvas, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Count",
+          data: values,
+          backgroundColor: "#4272d7",
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+
+  const pieCanvas = document.getElementById("pieChart1");
+  if (pieCanvas && !Chart.getChart(pieCanvas)) {
+    new Chart(pieCanvas, {
+      type: "pie",
+      data: {
+        labels: labels,
+        datasets: [{
+          data: values,
+          backgroundColor: ["#4272d7", "#00b5e9", "#00ad5f", "#fa4251", "#ff8a00", "#8b5cf6"]
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+  }
+});
+</script>
+
+ <body class="animsition">
+    <div class="page-wrapper">
+        {% include 'sidebar.html' %}
+
+        {% include 'userbar.html' %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4"></script>
+
+    <!-- Main JS -->
+  <script src="{% static 'js/main.js' %}"></script>
+   <script>
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("#crmAccountToggle");
+    const menu = document.getElementById("crmAccountDropdown");
+  if (!menu) return;
+
+  if (btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = menu.style.display === "block";
+    menu.style.display = isOpen ? "none" : "block";
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    return;
+  }
+
+  if (!menu.contains(e.target)) {
+    menu.style.display = "none";
+    document.getElementById("crmAccountToggle")?.setAttribute("aria-expanded", "false");
+  }
+});
+</script>
+</body>
+</html>
